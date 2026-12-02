@@ -3,23 +3,34 @@
   var released = false;
   var overlay = null;
   var deadline;
+  var overlayDelayTimer;
   var removalTimer;
   var navigation = null;
   var HANDOFF_KEY = 'site-navigation-handoff-v1';
+  var ACADEMIC_TIMEOUT_MS = 1200;
+  var HERO_TIMEOUT_MS = 1200;
+  var OVERLAY_GRACE_MS = 160;
   var controller = new AbortController();
-  var isAcademicPath = window.location.pathname === '/' || window.location.pathname === '/index.html';
+  var pathname = window.location.pathname || '/';
+  var isAcademicPath = pathname === '/' || pathname === '/index.html';
+  var isBlogHeroPath = /^\/blog\/(?:index\.html|page\/\d+\/(?:index\.html)?)?$/i.test(pathname);
   var handoff = consumeHandoff();
-  // The loader belongs to a navigation, not to either page's visual theme.
-  // Carry its palette across the document boundary before the first paint.
+  var shouldGateInitialPaint = isAcademicPath || isBlogHeroPath || !!handoff;
+
+  // Carry the active palette across navigation boundaries when a handoff exists.
   var loaderTheme = handoff && /^(light|dark)$/.test(handoff.theme) ? handoff.theme : currentTheme();
   root.setAttribute('data-visual-theme', loaderTheme);
   var startedAt = handoff ? handoff.startedAt : Date.now();
   var resolveReady;
   var ready = new Promise(function (resolve) { resolveReady = resolve; });
 
-  root.classList.add('site-visual-loading');
-  if (isAcademicPath) {
-    root.classList.add('site-visual-academic');
+  if (shouldGateInitialPaint) {
+    root.classList.add('site-visual-loading');
+    if (isAcademicPath) root.classList.add('site-visual-academic');
+  } else {
+    released = true;
+    root.classList.add('site-visual-ready');
+    resolveReady({ failures: [] });
   }
 
   function currentTheme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
@@ -30,7 +41,7 @@
       window.sessionStorage.removeItem(HANDOFF_KEY);
       if (!stored) return null;
       var value = JSON.parse(stored);
-      if (value.destination !== window.location.pathname + (window.location.search || '')
+      if (value.destination !== pathname + (window.location.search || '')
         || !Number.isFinite(value.at) || Date.now() - value.at < 0 || Date.now() - value.at > 15000
         || !Number.isFinite(value.startedAt) || value.startedAt > value.at || value.at - value.startedAt > 120000) return null;
       return value;
@@ -56,7 +67,6 @@
     var colors = loaderTheme === 'light'
       ? ['#267fa8', '#4b80bd', '#8277bd', '#ad70a2']
       : ['#69dce9', '#83c8f6', '#afaef2', '#eda9ce'];
-    // UI Ball's four projected rows form a small isometric grid.
     var positions = [
       [[24, -35], [16, -6], [8, 23], [-1, 51]],
       [[38, -17.5], [30, 10], [22, 39], [14, 67]],
@@ -77,8 +87,6 @@
         dot.style.setProperty('--grid-right', positions[row][col][1] + '%');
         dot.style.setProperty('--grid-scale', scales[row][col]);
         dot.style.setProperty('--grid-color', colors[row]);
-        // Carry the animation phase through a full document navigation, so the
-        // destination continues the click's loader rather than restarting it.
         var elapsed = ((Date.now() - startedAt) / 1000) % 1.5;
         dot.style.setProperty('--grid-delay', ((row + col - 6) * .12 - elapsed).toFixed(2) + 's');
         grid.appendChild(dot);
@@ -91,7 +99,18 @@
     }
   }
 
+  function scheduleOverlay() {
+    if (released || overlay || overlayDelayTimer) return;
+    if (handoff) { mountOverlay(); return; }
+    overlayDelayTimer = window.setTimeout(function () {
+      overlayDelayTimer = null;
+      if (!released) mountOverlay();
+    }, OVERLAY_GRACE_MS);
+  }
+
   function dismissOverlay() {
+    window.clearTimeout(overlayDelayTimer);
+    overlayDelayTimer = null;
     if (!overlay) return;
     var leaving = overlay;
     leaving.classList.add('is-leaving');
@@ -143,8 +162,6 @@
   function commitNavigation(url) {
     if (!navigation) return;
     navigation.committed = true;
-    // The receiver still checks decoded DOM images, fonts and MathJax, but
-    // holds this final progress value instead of showing a second 0/N cycle.
     try {
       var destination = new URL(url, window.location.href);
       if (destination.origin !== window.location.origin) return;
@@ -154,7 +171,9 @@
         theme: navigation.theme
       }));
     } catch (_) {}
-    overlay.querySelector('.site-visual-actions').replaceChildren();
+    if (!overlay) return;
+    var actions = overlay.querySelector('.site-visual-actions');
+    if (actions) actions.replaceChildren();
     overlay.classList.remove('is-failed');
     overlay.querySelector('.site-visual-message').textContent = navigation.progress
       ? 'Loading ' + navigation.progress.completed + '/' + navigation.progress.total : 'Loading…';
@@ -175,20 +194,21 @@
     if (released) return;
     released = true;
     window.clearTimeout(deadline);
+    window.clearTimeout(overlayDelayTimer);
+    overlayDelayTimer = null;
     resolveReady(result || { failures: [] });
     if (navigation) return;
     root.classList.remove('site-visual-loading');
     root.classList.remove('site-visual-mounted');
     root.classList.add('site-visual-ready');
-    if (result && result.failures && result.failures.length && window.siteBlogResources && document.body) {
-      window.siteBlogResources.notify(result.timedOut ? '页面准备超时，部分图片可能尚未加载。' : '部分页面资源未能加载。');
-    }
     dismissOverlay();
   }
 
   function preloadImage(url) {
     if (!url) return Promise.resolve();
-    if (window.siteBlogResources) return window.siteBlogResources.preloadImage(url, controller.signal).catch(function () {});
+    if (window.siteBlogResources && window.siteBlogResources.preloadImage) {
+      return window.siteBlogResources.preloadImage(url, controller.signal).catch(function () {});
+    }
     return new Promise(function (resolve) {
       var image = new Image();
       image.onload = function () { if (image.decode) image.decode().then(resolve, resolve); else resolve(); };
@@ -198,77 +218,62 @@
     });
   }
 
-  function backgroundUrl(element) {
-    if (!element) return '';
-    var match = window.getComputedStyle(element).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
-    return match ? match[1] : '';
-  }
-
   window.siteVisualGate = {
     ready: ready,
     showNavigation: showNavigation,
     updateNavigation: updateNavigation,
     commitNavigation: commitNavigation,
     cancelNavigation: cancelNavigation,
-    // Older integrations may signal readiness; page resources decide release.
     backgroundReady: function () {}
   };
 
   function prepareFirstView() {
     if (released) return;
-    mountOverlay();
     var isAcademic = !!document.querySelector('.academic-home');
-    var images = [];
     if (isAcademic) {
-      images.push(preloadImage(backgroundUrl(document.getElementById('page-header'))));
+      scheduleOverlay();
       var avatar = document.querySelector('.academic-home__profile > img');
-      if (avatar) images.push(preloadImage(avatar.currentSrc || avatar.src));
-      Promise.all(images).then(function () { release(); }, function () { release(); });
-    } else if (window.siteBlogResources) {
-      window.siteBlogResources.prepareCurrent({ signal: controller.signal, onProgress: function (progress) {
-        if (released || !overlay || handoff) return;
-        overlay.querySelector('.site-visual-message').textContent = 'Loading ' + progress.completed + '/' + progress.total;
-      } }).then(release, function (error) {
-        if (!released) release({ failures: [{ message: error.message }] });
+      var pending = avatar ? preloadImage(avatar.currentSrc || avatar.src) : Promise.resolve();
+      Promise.resolve(pending).then(function () { release(); }, function () { release(); });
+    } else if (window.siteBlogResources && window.siteBlogResources.prepareCurrent) {
+      scheduleOverlay();
+      window.siteBlogResources.prepareCurrent({ signal: controller.signal }).then(release, function () {
+        release();
       });
+    } else if (window.siteThemeBackground && window.siteThemeBackground.shouldUseHero && window.siteThemeBackground.shouldUseHero(document)) {
+      scheduleOverlay();
+      Promise.resolve(window.siteThemeBackground.ready).then(function () { release(); }, function () { release(); });
     } else {
-      // Keep a useful bounded gate even if the navigation helper failed to load.
-      images.push(preloadImage(backgroundUrl(document.getElementById('page-header'))));
-      document.querySelectorAll('img').forEach(function (image) {
-        image.loading = 'eager';
-        images.push(preloadImage(image.currentSrc || image.getAttribute('data-src') || image.getAttribute('data-lazy-src') || image.src));
-      });
-      if (window.siteThemeBackground) images.push(window.siteThemeBackground.ready);
-      Promise.all(images).then(function () { release(); }, function () { release(); });
+      release();
     }
   }
 
-  // The academic avatar gate stays quick. Lifestyle entries wait for every static
-  // page image, with an honest finite fallback for a lost connection.
-  deadline = window.setTimeout(function () {
-    controller.abort();
-    release({ timedOut: true, failures: [{ message: 'Page loading timed out' }] });
-  }, isAcademicPath ? 2500 : 45000);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', prepareFirstView, { once: true });
-    if (handoff && window.MutationObserver) {
-      // The source screen already displayed this animation. Mount as soon as
-      // <body> exists to avoid a blank intermediate mask during HTML parsing.
-      var bodyObserver = new MutationObserver(function () {
-        if (document.body) { bodyObserver.disconnect(); mountOverlay(); }
-      });
-      bodyObserver.observe(root, { childList: true, subtree: true });
-      mountOverlay();
+  if (shouldGateInitialPaint) {
+    deadline = window.setTimeout(function () {
+      controller.abort();
+      release({ timedOut: true, failures: [] });
+    }, isAcademicPath ? ACADEMIC_TIMEOUT_MS : HERO_TIMEOUT_MS);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', prepareFirstView, { once: true });
+      if (handoff && window.MutationObserver) {
+        var bodyObserver = new MutationObserver(function () {
+          if (document.body) { bodyObserver.disconnect(); mountOverlay(); }
+        });
+        bodyObserver.observe(root, { childList: true, subtree: true });
+        mountOverlay();
+      }
+    } else {
+      prepareFirstView();
     }
-  } else {
-    prepareFirstView();
   }
+
   window.addEventListener('pageshow', function (event) {
     if (event.persisted) { cancelNavigation(); release(); }
   });
   document.addEventListener('keydown', function (event) {
     if (!navigation || !overlay) return;
-    if (event.key === 'Escape' && !navigation.committed && window.siteBlogResources) {
+    if (event.key === 'Escape' && !navigation.committed && window.siteBlogResources && window.siteBlogResources.cancel) {
       event.preventDefault(); window.siteBlogResources.cancel();
     }
     if (event.key === 'Tab') {
