@@ -2,6 +2,7 @@
   const DATA_URL = '/announcement-data.json';
   const DEFAULT_LOCATION = { city: '宁波市', cityKey: 'ningbo', latitude: 29.87819, longitude: 121.54945 };
   const WEATHER_CACHE_MS = 20 * 60 * 1000;
+  const VALID_WEATHER_SOURCES = new Set(['open-meteo', 'met-no']);
   let disposeHeadlineLayout = null;
   const WMO_DESCRIPTIONS = {
     0: '晴', 1: '少云', 2: '多云', 3: '阴', 45: '雾', 48: '冻雾',
@@ -11,6 +12,32 @@
     80: '阵雨', 81: '阵雨', 82: '强阵雨', 85: '阵雪', 86: '阵雪',
     95: '雷暴', 96: '雷暴伴冰雹', 97: '强雷暴', 99: '雷暴伴冰雹'
   };
+  const MET_SYMBOL_MAP = {
+    clearsky: [0, '晴'],
+    fair: [1, '少云'],
+    partlycloudy: [2, '多云'],
+    cloudy: [3, '阴'],
+    fog: [45, '雾'],
+    lightrainshowers: [80, '小阵雨'],
+    rainshowers: [81, '阵雨'],
+    heavyrainshowers: [82, '强阵雨'],
+    lightrain: [61, '小雨'],
+    rain: [63, '中雨'],
+    heavyrain: [65, '大雨'],
+    lightsleet: [66, '雨夹雪'],
+    sleet: [66, '雨夹雪'],
+    heavysleet: [67, '雨夹雪'],
+    lightsleetshowers: [66, '雨夹雪'],
+    sleetshowers: [66, '雨夹雪'],
+    heavysleetshowers: [67, '雨夹雪'],
+    lightsnow: [71, '小雪'],
+    lightsnowshowers: [85, '阵雪'],
+    snow: [73, '中雪'],
+    snowshowers: [85, '阵雪'],
+    heavysnow: [75, '大雪'],
+    heavysnowshowers: [86, '强阵雪']
+  };
+
   function escapeHtml(value) {
     return String(value ?? '')
       .replace(/&/g, '&amp;')
@@ -75,7 +102,7 @@
   function isUsableWeather(weather, location) {
     const observedTime = Date.parse(weather?.observedAt);
     const age = Date.now() - observedTime;
-    return weather?.cityKey === location.cityKey && weather.source === 'open-meteo' &&
+    return weather?.cityKey === location.cityKey && VALID_WEATHER_SOURCES.has(weather.source) &&
       Number.isFinite(observedTime) && age >= -15 * 60 * 1000 && age <= 6 * 60 * 60 * 1000;
   }
 
@@ -234,12 +261,35 @@
     try { return window.localStorage; } catch { return null; }
   }
 
-  async function fetchLiveWeather(location) {
-    if (!Number.isFinite(location.latitude) || !Number.isFinite(location.longitude)) {
-      throw new Error('天气位置缺少坐标');
+  function mapMetSymbol(symbolCode, observedMs) {
+    const raw = String(symbolCode || '').trim().toLowerCase();
+    let isDay = null;
+    if (raw.endsWith('_day')) isDay = true;
+    else if (raw.endsWith('_night')) isDay = false;
+    else if (Number.isFinite(observedMs)) {
+      const shanghaiHour = (new Date(observedMs).getUTCHours() + 8) % 24;
+      isDay = shanghaiHour >= 6 && shanghaiHour < 18;
     }
+    const base = raw.replace(/_(?:day|night|polartwilight)$/, '');
+    if (!base) return { weatherCode: null, description: '天气未知', isDay };
+    if (base.includes('thunder')) return { weatherCode: 95, description: '雷阵雨', isDay };
+    const hit = MET_SYMBOL_MAP[base];
+    return hit
+      ? { weatherCode: hit[0], description: hit[1], isDay }
+      : { weatherCode: null, description: '天气未知', isDay };
+  }
+
+  function computeApparentTempC(tempC, humidity, windSpeed) {
+    if (!Number.isFinite(tempC)) return null;
+    if (!Number.isFinite(humidity)) return tempC;
+    const vaporPressure = (humidity / 100) * 6.105 * Math.exp((17.27 * tempC) / (237.7 + tempC));
+    const wind = Number.isFinite(windSpeed) ? windSpeed : 0;
+    return Math.round((tempC + 0.33 * vaporPressure - 0.7 * wind - 4.0) * 10) / 10;
+  }
+
+  async function fetchOpenMeteoWeather(location, timeoutMs = 3500) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const params = new URLSearchParams({
         latitude: String(location.latitude), longitude: String(location.longitude),
@@ -266,6 +316,72 @@
       return weather;
     } finally {
       clearTimeout(timer);
+    }
+  }
+
+  async function fetchMetNoWeather(location, timeoutMs = 6000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const lat = Number(location.latitude.toFixed(4));
+      const lon = Number(location.longitude.toFixed(4));
+      const response = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat}&lon=${lon}`, {
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      const series = data?.properties?.timeseries;
+      if (!Array.isArray(series) || !series.length) throw new Error('MET 响应缺少 timeseries');
+
+      const nowMs = Date.now();
+      const timed = series
+        .map((entry) => ({ entry, ms: Date.parse(entry?.time) }))
+        .filter((item) => Number.isFinite(item.ms));
+      if (!timed.length) throw new Error('MET 时间戳无效');
+
+      const eligible = timed.filter((item) => item.ms <= nowMs + 15 * 60 * 1000);
+      const chosen = eligible.length ? eligible[eligible.length - 1] : timed[0];
+      const observedMs = Math.min(nowMs, chosen.ms);
+      const details = chosen.entry?.data?.instant?.details || {};
+      const tempC = Number.isFinite(details.air_temperature) ? details.air_temperature : null;
+      if (tempC === null) throw new Error('MET 缺少温度读数');
+
+      const humidity = Number.isFinite(details.relative_humidity) ? details.relative_humidity : null;
+      const windSpeed = Number.isFinite(details.wind_speed) ? details.wind_speed : null;
+      const symbolCode =
+        chosen.entry?.data?.next_1_hours?.summary?.symbol_code ||
+        chosen.entry?.data?.next_6_hours?.summary?.symbol_code ||
+        chosen.entry?.data?.next_12_hours?.summary?.symbol_code ||
+        '';
+      const mapped = mapMetSymbol(symbolCode, observedMs);
+
+      const weather = {
+        ...location,
+        tempC,
+        feelsLikeC: computeApparentTempC(tempC, humidity, windSpeed),
+        humidity,
+        weatherCode: mapped.weatherCode,
+        isDay: mapped.isDay,
+        description: mapped.description,
+        observedAt: new Date(observedMs).toISOString(),
+        source: 'met-no',
+        status: 'fresh'
+      };
+      if (!isUsableWeather(weather, location)) throw new Error('MET 天气数据时间已过期');
+      return weather;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function fetchLiveWeather(location) {
+    if (!Number.isFinite(location.latitude) || !Number.isFinite(location.longitude)) {
+      throw new Error('天气位置缺少坐标');
+    }
+    try {
+      return await fetchOpenMeteoWeather(location);
+    } catch {
+      return await fetchMetNoWeather(location);
     }
   }
 
