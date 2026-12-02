@@ -173,10 +173,30 @@
     scheduleFit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
   }
-  window.addEventListener('resize', scheduleFit);
-  window.addEventListener('load', scheduleFit);
+  function fitSubtitle() {
+    var info = document.querySelector('#page-header.full_page #site-info');
+    var sub = document.querySelector('#page-header.full_page #site-subtitle');
+    if (!info || !sub) return;
+    sub.style.scale = '';
+    var available = info.clientWidth;
+    var needed = sub.scrollWidth;
+    if (available > 0 && needed > available) {
+      sub.style.scale = (available / needed).toFixed(4);
+    }
+  }
 
-  function mountAll() { mount(); mountCard(); mountFit(); }
+  function mountSubtitleFit() {
+    var sub = document.querySelector('#page-header.full_page #site-subtitle');
+    if (!sub || sub.dataset.journalSubFit) return;
+    sub.dataset.journalSubFit = 'true';
+    new MutationObserver(fitSubtitle).observe(sub, { childList: true, subtree: true, characterData: true });
+    fitSubtitle();
+  }
+
+  window.addEventListener('resize', function () { scheduleFit(); fitSubtitle(); });
+  window.addEventListener('load', function () { scheduleFit(); fitSubtitle(); });
+
+  function mountAll() { mount(); mountCard(); mountFit(); mountSubtitleFit(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
   else mountAll();
   document.addEventListener('pjax:complete', mountAll);

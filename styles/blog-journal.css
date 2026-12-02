@@ -329,15 +329,22 @@ html:not(:has(.academic-home)) #page-header.full_page #site-title::after {
   mask-composite: subtract;
 }
 
-/* Inline flow, so the typed cursor follows the text when an epigraph wraps. */
+/* Single-line epigraph: never wrap, and scale smoothly if a quote exceeds the hero width. */
 html:not(:has(.academic-home)) #page-header.full_page #site-subtitle {
   position: relative;
-  display: block;
+  display: inline-block;
+  max-width: none;
   margin-top: 1.25rem;
   padding-left: 44px;
   color: rgba(255, 249, 240, .92);
   font-family: var(--j-serif);
   letter-spacing: .04em;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+
+html:not(:has(.academic-home)) #page-header.full_page #site-subtitle #subtitle {
+  white-space: nowrap;
 }
 
 html:not(:has(.academic-home)) #page-header.full_page #site-subtitle::before {

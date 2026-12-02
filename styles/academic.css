@@ -827,10 +827,23 @@ body:has(.academic-home) .academic-home__publication-title {
     font-weight: 700;
 }
 
-body:has(.academic-home) :is(.academic-home__publication-authors, .academic-home__publication-summary) {
+body:has(.academic-home) .academic-home__publication-summary {
     max-width: 100ch;
     font-size: 14px;
     line-height: 1.7;
+}
+
+body:has(.academic-home) .academic-home__publication-authors {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (min-width: 960px) {
+    body:has(.academic-home) .academic-home__publication-authors {
+        font-size: clamp(11.5px, 1vw, 14px);
+        white-space: nowrap;
+    }
 }
 
 body:has(.academic-home) :is(.academic-home__education-time, .academic-home__publication-venue, .academic-home__list-year) {

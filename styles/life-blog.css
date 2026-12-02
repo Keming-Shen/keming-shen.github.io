@@ -39,6 +39,7 @@ html:not(:has(.academic-home)) #page-header.full_page {
   height: 100vh;
   height: 100svh;
   min-height: 0;
+  overflow-x: clip;
   background-position: center top;
   background-attachment: scroll;
   transition: background-color .35s ease;
@@ -74,11 +75,12 @@ html:not(:has(.academic-home)) #page-header.full_page #site-title {
 }
 
 html:not(:has(.academic-home)) #page-header.full_page #site-subtitle {
-  max-width: 56ch;
+  max-width: none;
   margin-top: 1.35rem;
   color: rgba(255, 251, 244, .88);
   font-size: clamp(.94rem, 1.55vw, 1.16rem);
   line-height: 1.65;
+  white-space: nowrap;
   text-align: left;
   text-shadow: 0 4px 20px rgba(5, 15, 29, .32);
 }
