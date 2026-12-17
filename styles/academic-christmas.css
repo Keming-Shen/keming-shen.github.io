@@ -1,0 +1,930 @@
+/* Nordic Yuletide Night theme for the academic homepage.
+   Everything is keyed to html[data-season="christmas"] (set by /js/christmas-season.js),
+   so the regular academic design returns immediately when switched off.
+   Decorative layers are injected dynamically by /js/academic-christmas.js and are aria-hidden. */
+
+html[data-season=christmas] {
+    --xm-bg-0: #071110;
+    --xm-bg-1: #0b1817;
+    --xm-bg-2: #112220;
+    --xm-bg-3: #182e2b;
+    --xm-line: #213a36;
+    --xm-line-2: #31534d;
+    --xm-ink: #f6f1e6;
+    --xm-ink-2: #dce2db;
+    --xm-muted: #9eb1aa;
+    --xm-gold: #e7be6a;
+    --xm-gold-2: #f4d692;
+    --xm-gold-3: #faecc8;
+    --xm-on-gold: #181104;
+    --xm-berry: #d8524a;
+    --xm-berry-2: #ef7c74;
+    --xm-pine: #6ec09a;
+    --xm-pine-2: #a5e0c3;
+    --xm-frost: #9ecce0;
+    --xm-moon: #f2f5f7;
+    --ui-accent: var(--xm-gold);
+    --ui-accent-hover: var(--xm-gold-2);
+    --ui-on-accent: var(--xm-on-gold);
+    --ui-accent-soft: rgb(231 190 106 / 14%);
+    color-scheme: dark;
+    --font-color: var(--xm-ink-2);
+    --text-highlight-color: var(--xm-ink);
+    --global-bg: var(--xm-bg-1);
+    --card-bg: var(--xm-bg-2);
+    --sidebar-bg: var(--xm-bg-1);
+    --btn-bg: var(--xm-gold);
+    --btn-hover-color: var(--xm-gold-2);
+    --btn-color: var(--xm-on-gold);
+    --hr-border: var(--xm-line);
+    --scrollbar-color: #355751;
+    scrollbar-color: #2f4f4a var(--xm-bg-0);
+}
+
+/* theme-background.css pins academic surfaces to white with !important. */
+html[data-season=christmas]:root {
+    background: var(--xm-bg-1) !important;
+}
+
+html[data-season=christmas] ::selection {
+    background: var(--xm-gold);
+    color: var(--xm-on-gold);
+}
+
+/* Deep Nordic spruce night sky: a breath of aurora emerald, cold moon halo, and candlelit warmth below. */
+html[data-season=christmas]:root body:has(.academic-home) {
+    background:
+        radial-gradient(1080px 640px at 85% -120px, rgb(164 218 236 / 11%), transparent 62%),
+        radial-gradient(960px 580px at 14% -80px, rgb(64 176 142 / 14%), transparent 64%),
+        radial-gradient(720px 440px at 52% 24%, rgb(231 190 106 / 4.5%), transparent 70%),
+        linear-gradient(180deg, #0d1f1e 0, var(--xm-bg-1) 920px, #081312 100%) var(--xm-bg-1) !important;
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] #body-wrap {
+    overflow-x: clip;
+}
+
+html[data-season=christmas]:root body:has(.academic-home) #page-header {
+    background: transparent !important;
+}
+
+html[data-season=christmas] body:has(.academic-home) #nav,
+html[data-season=christmas] body:has(.academic-home) #page-header:is(.nav-fixed, .not-top-img) > #nav {
+    background: rgb(11 24 23 / 74%);
+    border-bottom: 1px solid var(--xm-line);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+    backdrop-filter: blur(12px) saturate(130%);
+}
+
+/* Delicate champagne fairy-light thread along the bottom edge of the navigation bar. */
+html[data-season=christmas] body:has(.academic-home) #nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background:
+        repeating-linear-gradient(90deg,
+            transparent 0 28px,
+            rgb(244 214 146 / 70%) 28px 31px,
+            transparent 31px 74px,
+            rgb(239 124 116 / 60%) 74px 77px,
+            transparent 77px 124px,
+            rgb(158 204 224 / 62%) 124px 127px,
+            transparent 127px 168px);
+    opacity: .68;
+    pointer-events: none;
+}
+
+html[data-season=christmas] body:has(.academic-home) #nav :is(a, .site-name, .site-page),
+html[data-season=christmas] body:has(.academic-home) #toggle-menu {
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] body:has(.academic-home) #nav a:hover,
+html[data-season=christmas] body:has(.academic-home) #nav .site-page:hover {
+    color: var(--xm-gold-2);
+}
+
+html[data-season=christmas] body:has(.academic-home) #nav .menus_item_child {
+    background: var(--xm-bg-2);
+    border-color: var(--xm-line);
+    box-shadow: 0 14px 34px rgb(0 0 0 / 48%);
+}
+
+html[data-season=christmas] body:has(.academic-home) #nav .menus_item_child li:hover {
+    background: var(--ui-accent-soft);
+}
+
+html[data-season=christmas] body:has(.academic-home) #sidebar #sidebar-menus {
+    background: var(--xm-bg-1);
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] body:has(.academic-home) #sidebar #sidebar-menus :is(a, .site-page, .headline, .length-num) {
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] body:has(.academic-home) #sidebar #sidebar-menus hr {
+    border-color: var(--xm-line);
+}
+
+/* Transparent layout shells so the Nordic night sky runs cleanly behind sections. */
+html[data-season=christmas] body :is(.academic-home__hero, .academic-home__section, .academic-home__panel) {
+    background: transparent;
+}
+
+html[data-season=christmas] body .academic-home {
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] body .academic-home__hero {
+    position: relative;
+    z-index: 0;
+}
+
+html[data-season=christmas] body #article-container .academic-home__name {
+    color: var(--xm-ink);
+    text-shadow: 0 0 28px rgb(231 190 106 / 22%), 0 2px 1px rgb(0 0 0 / 42%);
+}
+
+html[data-season=christmas] body .academic-home__name-zh {
+    color: #cde3da;
+    text-shadow: 0 0 22px rgb(110 192 154 / 24%);
+}
+
+html[data-season=christmas] body #article-container .academic-home__motto {
+    color: #c2d4cd;
+}
+
+html[data-season=christmas] body #article-container .academic-home__motto figcaption {
+    color: var(--xm-muted);
+}
+
+html[data-season=christmas] body #article-container .academic-home__summary {
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] body #article-container .academic-home__summary strong {
+    color: var(--xm-ink);
+}
+
+html[data-season=christmas] body .academic-home a {
+    color: var(--xm-gold-2);
+}
+
+html[data-season=christmas] body .academic-home a:hover {
+    color: var(--xm-gold-3);
+}
+
+html[data-season=christmas] body .academic-home :is(a, button):focus-visible,
+html[data-season=christmas] body .academic-home [data-contact-copy]:focus-visible,
+html[data-season=christmas] body .academic-home__news-scroll:focus-visible {
+    outline: 2px solid var(--xm-gold-2);
+    outline-offset: 4px;
+}
+
+html[data-season=christmas] body #article-container .academic-contact-link {
+    color: var(--xm-gold-2);
+    text-decoration-color: rgb(244 214 146 / 45%);
+}
+
+html[data-season=christmas] body #article-container .academic-contact-link:hover {
+    color: var(--xm-gold-3);
+}
+
+/* Language switch pill in Christmas palette. */
+html[data-season=christmas] body #article-container .academic-home__language-switch {
+    border-color: var(--xm-line-2);
+    background: linear-gradient(135deg, #172e2b, #0e1e1d);
+    color: var(--xm-ink-2);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+}
+
+html[data-season=christmas] body #article-container .academic-home__language-switch:hover {
+    border-color: rgb(244 214 146 / 60%);
+    box-shadow: 0 7px 22px rgb(231 190 106 / 18%);
+}
+
+/* ---------- Seasonal greeting switch (always visible during Christmas season) ---------- */
+body:has(.academic-home) #article-container .xm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 9px;
+    margin: 0 0 .9rem;
+    padding: 5px 7px 5px 9px;
+    border: 1px solid #d5e2dc;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f8fcf9, #fdf8f5);
+    box-shadow: 0 2px 8px rgb(28 74 58 / 7%);
+    color: #215744;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+html[data-academic-language=zh] body:has(.academic-home) #article-container .xm-eyebrow {
+    font-size: 13px;
+    letter-spacing: .2em;
+}
+
+body:has(.academic-home) .xm-eyebrow:hover {
+    transform: translateY(-1px);
+    border-color: #a8c7ba;
+    box-shadow: 0 5px 14px rgb(28 74 58 / 12%);
+}
+
+body:has(.academic-home) .xm-eyebrow:focus-visible {
+    outline: 2px solid #2b6e56;
+    outline-offset: 3px;
+}
+
+body:has(.academic-home) .xm-eyebrow svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    overflow: visible;
+}
+
+.xm-switch {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 16px;
+    margin-left: 3px;
+    border-radius: 999px;
+    background: #d8e3de;
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 12%);
+    transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+
+.xm-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 22%);
+    transition: transform 380ms cubic-bezier(.3, 1.45, .5, 1), background-color 300ms ease;
+}
+
+.xm-icon__tree { fill: #25644d; }
+.xm-icon__star { fill: #cfa042; }
+.xm-icon__berry { fill: #c64540; }
+
+html[data-season=christmas] body #article-container .xm-eyebrow {
+    border-color: rgb(231 190 106 / 32%);
+    background: linear-gradient(90deg, rgb(231 190 106 / 13%), rgb(110 192 154 / 10%));
+    box-shadow: 0 4px 16px rgb(0 0 0 / 24%);
+    color: var(--xm-gold-3);
+}
+
+html[data-season=christmas] body .xm-eyebrow:hover {
+    border-color: rgb(244 214 146 / 62%);
+    box-shadow: 0 6px 20px rgb(231 190 106 / 18%);
+}
+
+html[data-season=christmas] .xm-icon__tree { fill: #5ec196; }
+html[data-season=christmas] .xm-icon__star {
+    fill: #ffe39b;
+    filter: drop-shadow(0 0 2.5px #ffd269);
+}
+html[data-season=christmas] .xm-icon__berry { fill: #ef6e67; }
+html[data-season=christmas] .xm-switch {
+    background: linear-gradient(90deg, #b83f3a, var(--xm-gold));
+    box-shadow: 0 0 10px rgb(231 190 106 / 38%);
+}
+html[data-season=christmas] .xm-switch::after {
+    transform: translateX(12px);
+    background: #fff9ec;
+}
+
+/* ---------- Action cards: evergreen glass with warm candlelight glow ---------- */
+html[data-season=christmas] body .academic-home__actions .academic-home__button {
+    --action-ink: var(--xm-gold-2);
+    --action-line: #27443f;
+    border-color: var(--action-line);
+    background: linear-gradient(135deg, #142826 15%, #0e1c1b);
+    color: var(--xm-ink) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 4.5%), 0 10px 26px rgb(0 0 0 / 30%);
+}
+
+html[data-season=christmas] body .academic-home__actions .academic-home__button--primary {
+    background: linear-gradient(135deg, #251d1a, #10201e 74%);
+    border-color: rgb(231 190 106 / 40%);
+}
+
+html[data-season=christmas] body .academic-home__actions .academic-home__button::before {
+    background: radial-gradient(ellipse at 88% 8%, rgb(231 190 106 / 23%), transparent 70%);
+}
+
+html[data-season=christmas] body .academic-home__actions .academic-home__button:hover,
+html[data-season=christmas] body .academic-home__actions .academic-home__button:focus-within {
+    border-color: rgb(244 214 146 / 70%);
+    box-shadow: 0 0 0 1px rgb(244 214 146 / 16%), 0 16px 36px rgb(231 190 106 / 14%);
+}
+
+html[data-season=christmas] body .academic-home__button-art { opacity: .38; }
+html[data-season=christmas] body .academic-home__button:is(:hover, :focus-visible, :has(:focus-visible)) .academic-home__button-art { opacity: .94; }
+
+html[data-season=christmas] body .academic-home__art-paper { fill: #19312e; }
+html[data-season=christmas] body .academic-home__art-fold { fill: #24433e; }
+html[data-season=christmas] body .academic-home__art-detail { stroke: #7fa79a; }
+
+/* The GitHub cat gets a tiny festive Santa cap. */
+.xm-santa-hat { display: none; }
+html[data-season=christmas] body .xm-santa-hat { display: inline; }
+html[data-season=christmas] body .xm-santa-hat__cone { fill: #c63f3b; stroke: #8d2724; stroke-width: 1.4; }
+html[data-season=christmas] body .xm-santa-hat__trim { fill: #f7f3ea; stroke: #c5bdb0; stroke-width: 1.1; }
+html[data-season=christmas] body .xm-santa-hat__pom {
+    fill: #fffdf8;
+    stroke: #c5bdb0;
+    stroke-width: 1.1;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+html[data-season=christmas] body .academic-home__button-copy small { color: var(--xm-muted); }
+html[data-season=christmas] body .academic-home__button-arrow { color: #7e9d93; }
+html[data-season=christmas] body .academic-home__button:is(:hover, :focus-visible, :has(:focus-visible)) .academic-home__button-arrow {
+    color: var(--xm-gold-2);
+}
+
+html[data-season=christmas] body .academic-home__button-link,
+html[data-season=christmas] body .academic-home__button-link + .academic-home__button-link {
+    border-color: #355851;
+    background: #142725;
+    color: var(--xm-gold-3) !important;
+}
+
+html[data-season=christmas] body .academic-home__button-link:is(:hover, :focus-visible) {
+    border-color: var(--xm-gold);
+    background: var(--xm-gold);
+    color: var(--xm-on-gold) !important;
+}
+
+/* ---------- Portrait & Quick Facts card with botanical watercolor holly sprig ---------- */
+html[data-season=christmas] body #article-container .academic-home__profile > img {
+    position: relative;
+    box-shadow: 0 0 0 1px rgb(244 214 146 / 26%), 0 26px 60px rgb(0 0 0 / 54%), 0 0 84px rgb(158 204 224 / 12%);
+}
+
+html[data-season=christmas] body .academic-home__profile-card--plain {
+    position: relative;
+    overflow: visible;
+    border-color: var(--xm-line);
+    background: linear-gradient(160deg, #142825, #0e1c1b 70%);
+    color: var(--xm-ink-2);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 4.5%), 0 18px 40px rgb(0 0 0 / 32%);
+}
+
+/* High-precision watercolor pine, holly, pinecones & brass bell tucked cleanly onto the upper-right corner. */
+html[data-season=christmas] body .academic-home__profile-card--plain::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: -12px;
+    width: 132px;
+    height: 130px;
+    background: var(--xm-holly-sprig, none) top right / contain no-repeat;
+    filter: drop-shadow(0 6px 12px rgb(0 0 0 / 45%));
+    opacity: .96;
+    pointer-events: none;
+}
+
+html[data-season=christmas] body #article-container .academic-home__profile-card--plain h2 {
+    color: var(--xm-ink);
+}
+
+html[data-season=christmas] body .academic-home__profile-card--plain .academic-home__fact {
+    border-bottom-color: var(--xm-line);
+}
+
+html[data-season=christmas] body .academic-home__profile-card--plain .academic-home__fact > span {
+    color: var(--xm-muted);
+}
+
+html[data-season=christmas] body .academic-home__profile-card--plain .academic-home__fact strong {
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] body #article-container .academic-home__profile-card--plain :is(a, .academic-contact-link) {
+    color: var(--xm-gold-2);
+    text-decoration-color: rgb(244 214 146 / 40%);
+}
+
+/* ---------- Section headings & recolored icons ---------- */
+html[data-season=christmas] body .academic-home__section-heading {
+    border-bottom: 1px solid;
+    border-image: linear-gradient(90deg, rgb(231 190 106 / 75%), rgb(216 82 74 / 42%) 34%, rgb(110 192 154 / 28%) 62%, rgb(110 192 154 / 0%) 100%) 1;
+}
+
+html[data-season=christmas] body :is(.academic-home__profile-card h2, .academic-home__section-heading h2,
+    .academic-home__publication-title, .academic-home__education-school,
+    .academic-home__list-body strong, .academic-home__author-me) {
+    color: var(--xm-ink);
+}
+
+html[data-season=christmas] body :is(.academic-home__fact strong, .academic-home__publication-authors,
+    .academic-home__publication-summary, .academic-home__education-degree,
+    .academic-home__list-body p, .academic-home__education-metrics) {
+    color: var(--xm-muted);
+}
+
+html[data-season=christmas] body .academic-home__section-icon {
+    background: var(--xm-icon, none) center / contain no-repeat;
+    filter: drop-shadow(0 0 6px rgb(231 190 106 / 28%));
+}
+
+html[data-season=christmas] body #article-container .academic-home__section-icon img {
+    visibility: hidden;
+}
+
+/* ---------- News ---------- */
+html[data-season=christmas] body .academic-home__news-scroll {
+    scrollbar-color: #2f514b transparent;
+}
+
+html[data-season=christmas] body #article-container .academic-home__news-item {
+    border-bottom-color: var(--xm-line);
+}
+
+html[data-season=christmas] body #article-container .academic-home__news-item p {
+    color: var(--xm-ink-2);
+}
+
+html[data-season=christmas] body .academic-home__news-date {
+    background: #172d2a;
+    color: #c8d8d2;
+}
+
+html[data-season=christmas] body .academic-home__news-category { color: #f8b3ac; background: rgb(216 82 74 / 16%); }
+html[data-season=christmas] body .academic-home__news-category[data-category="honor"] { color: var(--xm-gold-3); background: rgb(231 190 106 / 15%); }
+html[data-season=christmas] body .academic-home__news-category[data-category="career"] { color: var(--xm-pine-2); background: rgb(110 192 154 / 14%); }
+html[data-season=christmas] body .academic-home__news-category[data-category="education"] { color: #c7e4f1; background: rgb(158 204 224 / 14%); }
+html[data-season=christmas] body .academic-home__news-category[data-category="patent"] { color: #ece2cf; background: rgb(236 226 207 / 11%); }
+
+html[data-season=christmas] body #article-container .academic-home__news-item:focus-within {
+    background-color: rgb(231 190 106 / 7%);
+    box-shadow: inset 3px 0 var(--xm-gold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html[data-season=christmas] body #article-container .academic-home__news-item:hover {
+        background-color: rgb(231 190 106 / 7%);
+        box-shadow: inset 3px 0 var(--xm-gold), 0 6px 16px rgb(0 0 0 / 28%);
+    }
+}
+
+/* ---------- Five winter record-card materials ---------- */
+html[data-season=christmas] body .academic-home__section :is(
+    .academic-home__education-card,
+    .academic-home__publication,
+    .academic-home__honors-list li,
+    .academic-home__recognition-list li
+) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 3.5%), 0 4px 14px rgb(0 0 0 / 24%);
+}
+
+html[data-season=christmas] body .academic-home__section--education .academic-home__education-card {
+    --card-border: #223f42;
+    --card-accent: var(--xm-frost);
+    --card-glow: rgb(158 204 224 / 15%);
+    --card-shadow: rgb(118 182 210 / 13%);
+    background: linear-gradient(90deg, rgb(158 204 224 / 3.5%) 1px, transparent 1px),
+        linear-gradient(0deg, rgb(158 204 224 / 3.5%) 1px, transparent 1px),
+        linear-gradient(155deg, #132528, #0d1a1d);
+    background-size: 26px 26px, 26px 26px, auto;
+}
+
+html[data-season=christmas] body .academic-home__section--education .academic-home__education-logo-shell {
+    background: radial-gradient(circle at 50% 38%, #fbf8f1, #e6dfd0);
+    border-color: rgb(246 241 230 / 28%);
+    box-shadow: 0 0 0 4px rgb(246 241 230 / 5%), 0 6px 18px rgb(0 0 0 / 35%);
+}
+
+html[data-season=christmas] body .academic-home__section--education .academic-home__education-time {
+    background: rgb(158 204 224 / 13%);
+    color: #cde8f4;
+}
+
+html[data-season=christmas] body .academic-home__section--publications .academic-home__publication {
+    --card-border: #2a3c35;
+    --card-accent: var(--xm-gold);
+    --card-glow: rgb(231 190 106 / 15%);
+    --card-shadow: rgb(210 162 70 / 13%);
+    background: repeating-linear-gradient(0deg, transparent 0 26px, rgb(231 190 106 / 2.5%) 27px 28px),
+        linear-gradient(145deg, #142522, #0e1a19);
+}
+
+html[data-season=christmas] body .academic-home__section--publications .academic-home__publication::after {
+    background: linear-gradient(45deg, #7d2c28, var(--xm-gold));
+    opacity: .78;
+}
+
+html[data-season=christmas] body .academic-home__section--publications .academic-home__publication-figure {
+    background: #f5efe3;
+    border-color: rgb(246 241 230 / 22%);
+    box-shadow: inset 0 0 0 1px rgb(90 70 40 / 10%), 0 8px 22px rgb(0 0 0 / 32%);
+}
+
+html[data-season=christmas] body #article-container .academic-home__publication-figure img {
+    mix-blend-mode: multiply;
+}
+
+html[data-season=christmas] body .academic-home__publication-venue {
+    background: rgb(216 82 74 / 18%);
+    color: #f8bbb4;
+}
+
+html[data-season=christmas] body .academic-home__publication-role {
+    background: rgb(231 190 106 / 14%);
+    color: var(--xm-gold-3);
+}
+
+html[data-season=christmas] body .academic-home__link-pill {
+    border-color: rgb(231 190 106 / 42%);
+    background: rgb(231 190 106 / 7%);
+    color: var(--xm-gold-3) !important;
+}
+
+html[data-season=christmas] body a.academic-home__link-pill:is(:hover, :focus-visible) {
+    border-color: var(--xm-gold);
+    background: var(--xm-gold);
+    box-shadow: 0 4px 14px rgb(231 190 106 / 25%);
+    color: var(--xm-on-gold) !important;
+    text-decoration: none;
+}
+
+html[data-season=christmas] body .academic-home__section--honors .academic-home__honors-list li {
+    --card-border: #3a3423;
+    --card-accent: var(--xm-gold);
+    --card-glow: rgb(231 190 106 / 16%);
+    --card-shadow: rgb(231 180 70 / 13%);
+    background: radial-gradient(circle at 100% 0, rgb(231 190 106 / 10%), transparent 48%),
+        repeating-linear-gradient(125deg, rgb(231 190 106 / 2.2%) 0 2px, transparent 2px 9px),
+        linear-gradient(145deg, #1b221c, #111917);
+}
+
+html[data-season=christmas] body .academic-home__section--honors .academic-home__honors-list li::before {
+    background: linear-gradient(110deg, transparent 25%, rgb(255 236 184 / 13%) 50%, transparent 75%);
+}
+
+html[data-season=christmas] body .academic-home__section--honors .academic-home__list-year {
+    background: rgb(231 190 106 / 15%);
+    color: var(--xm-gold-3);
+}
+
+html[data-season=christmas] body .academic-home__section--competitions .academic-home__recognition-list li {
+    --card-border: #3d2828;
+    --card-accent: var(--xm-berry-2);
+    --card-glow: rgb(216 82 74 / 15%);
+    --card-shadow: rgb(216 74 66 / 12%);
+    background: repeating-linear-gradient(135deg, rgb(216 82 74 / 2.6%) 0 1px, transparent 1px 14px),
+        linear-gradient(150deg, #1f191b, #111918);
+}
+
+html[data-season=christmas] body .academic-home__section--competitions .academic-home__list-year {
+    background: rgb(216 82 74 / 16%);
+    color: #f8b8b2;
+}
+
+html[data-season=christmas] body .academic-home__section--service .academic-home__recognition-list li {
+    --card-border: #203c33;
+    --card-accent: var(--xm-pine);
+    --card-glow: rgb(110 192 154 / 14%);
+    --card-shadow: rgb(74 178 134 / 12%);
+    background: radial-gradient(circle, rgb(110 192 154 / 4.5%) 1px, transparent 1px),
+        linear-gradient(145deg, #122320, #0d1817);
+    background-size: 18px 18px, auto;
+}
+
+html[data-season=christmas] body .academic-home__section--service .academic-home__list-year {
+    background: rgb(110 192 154 / 14%);
+    color: var(--xm-pine-2);
+}
+
+@media (hover: hover) {
+    html[data-season=christmas] body .academic-home__section--honors .academic-home__honors-list li:hover .academic-home__list-year { background: rgb(231 190 106 / 24%); }
+    html[data-season=christmas] body .academic-home__section--competitions .academic-home__recognition-list li:hover .academic-home__list-year { background: rgb(216 82 74 / 24%); }
+    html[data-season=christmas] body .academic-home__section--service .academic-home__recognition-list li:hover .academic-home__list-year { background: rgb(110 192 154 / 22%); }
+    html[data-season=christmas] body .academic-home__section--education .academic-home__education-card:hover .academic-home__education-logo-shell {
+        box-shadow: 0 0 0 4px rgb(246 241 230 / 8%), 0 0 26px rgb(158 204 224 / 24%);
+    }
+}
+
+/* ---------- Decorative scene layers (inserted by academic-christmas.js) ---------- */
+.xm-decor { display: none; }
+html[data-season=christmas] .xm-decor { display: block; pointer-events: none; }
+.xm-decor svg { display: block; overflow: visible; }
+
+html[data-season=christmas] .xm-sky {
+    position: absolute;
+    z-index: -1;
+    inset: -140px -12vw auto;
+    height: 760px;
+    will-change: transform;
+}
+
+/* Faint aurora ribbon breathing softly behind the winter stars. */
+.xm-aurora {
+    position: absolute;
+    inset: 20px 6% auto;
+    height: 290px;
+    background:
+        radial-gradient(65% 85% at 24% 40%, rgb(68 188 154 / 14%), transparent 68%),
+        radial-gradient(50% 70% at 54% 28%, rgb(120 196 226 / 10%), transparent 70%);
+    filter: blur(22px);
+    opacity: 0;
+    transition: opacity 2s ease .35s;
+    animation: xm-aurora-sway 22s ease-in-out infinite alternate;
+}
+
+.xm-sky__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.4s ease .25s;
+}
+
+/* NASA SVS frame of the Dec 24, 2026 Full Cold Supermoon. */
+html[data-season=christmas] #article-container .xm-moon {
+    position: absolute;
+    top: 94px;
+    right: calc(12vw - 102px);
+    width: 214px;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: default;
+    filter: saturate(.88) brightness(1.04) contrast(1.04)
+        drop-shadow(0 0 20px rgb(206 232 246 / 34%))
+        drop-shadow(0 0 68px rgb(156 210 234 / 18%));
+    opacity: 0;
+    transform: translateY(24px) scale(.97);
+    transition: opacity 1.6s ease, transform 2.6s cubic-bezier(.16, .84, .3, 1);
+}
+
+.xm-mist {
+    position: absolute;
+    top: 52px;
+    right: calc(12vw - 376px);
+    width: 760px;
+    height: 300px;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 2.2s ease .7s;
+    -webkit-mask-image: radial-gradient(closest-side, #000 24%, transparent);
+    mask-image: radial-gradient(closest-side, #000 24%, transparent);
+}
+
+.xm-mist i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3200px;
+    height: 100%;
+    background: var(--xm-mist-texture, none) 0 50% / 1600px 300px repeat-x;
+    animation: xm-drift 156s linear infinite;
+}
+
+.xm-mist i + i {
+    top: 44px;
+    width: 2400px;
+    background-size: 1200px 225px;
+    opacity: .52;
+    animation-duration: 98s;
+}
+
+.xm-sky.is-risen .xm-sky__canvas,
+.xm-sky.is-risen .xm-mist,
+.xm-sky.is-risen .xm-aurora { opacity: 1; }
+html[data-season=christmas] #article-container .xm-sky.is-risen .xm-moon { opacity: 1; transform: none; }
+
+/* Suspended glass bauble pendulum in the left desktop margin. */
+html[data-season=christmas] .xm-ornament {
+    position: absolute;
+    z-index: 1;
+    top: -56px;
+    left: -102px;
+    width: 124px;
+    height: 310px;
+}
+
+/* ---------- Footer winter village & spruce panorama ---------- */
+html[data-season=christmas] body:has(.academic-home) #footer {
+    position: relative;
+    margin-top: 210px;
+    border-top: 0;
+    background: var(--xm-bg-0);
+}
+
+html[data-season=christmas] body:has(.academic-home) #footer #footer-wrap,
+html[data-season=christmas] body:has(.academic-home) #footer a {
+    color: var(--xm-muted);
+}
+
+html[data-season=christmas] body:has(.academic-home) #footer a:hover {
+    color: var(--xm-gold-2);
+}
+
+.xm-credit { display: none; }
+html[data-season=christmas] body:has(.academic-home) #footer .xm-credit {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    opacity: .76;
+}
+
+html[data-season=christmas] .xm-ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: 248px;
+    overflow: hidden;
+    background:
+        radial-gradient(92% 72% at 50% 100%, rgb(110 192 154 / 12%), transparent 72%),
+        radial-gradient(30% 48% at 52% 100%, rgb(231 190 106 / 11%), transparent 74%);
+}
+
+.xm-ground__scene { position: absolute; inset: auto 0 0; width: 100%; height: 100%; }
+
+.xm-sky.is-idle .xm-mist i,
+.xm-sky.is-idle .xm-aurora,
+.xm-ground.is-idle .xm-fog { animation-play-state: paused; }
+
+.xm-fog {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3200px;
+    height: 200px;
+    background: var(--xm-mist-texture, none) 0 100% / 1600px 200px repeat-x;
+    opacity: .34;
+    animation: xm-drift 136s linear infinite;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 56%, transparent 94%);
+    mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 56%, transparent 94%);
+}
+
+.xm-fog--front {
+    bottom: -14px;
+    width: 2400px;
+    height: 140px;
+    background-size: 1200px 150px;
+    opacity: .24;
+    animation-duration: 82s;
+    animation-direction: reverse;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html[data-season=christmas] body .academic-home__button--github:is(:hover, :focus-visible) .xm-santa-hat__pom {
+        animation: xm-pom-bob 1.1s ease-in-out infinite;
+    }
+    html[data-season=christmas] body .xm-eyebrow:hover svg {
+        animation: xm-chime .85s ease-in-out;
+    }
+}
+
+/* Circular reveal transition from the toggle switch. */
+html[data-christmas-transition]::view-transition-old(root) { animation: none; }
+html[data-christmas-transition]::view-transition-new(root) {
+    animation: xm-reveal .8s cubic-bezier(.65, 0, .35, 1) both;
+}
+
+/* ---------- Shared academic widgets ---------- */
+html[data-season=christmas] .academic-home .academic-contact-toast {
+    --contact-accent: var(--xm-gold-2);
+    --contact-icon-bg: rgb(231 190 106 / 16%);
+    border-color: var(--xm-line-2);
+    background: #132624;
+    box-shadow: 0 16px 44px rgb(0 0 0 / 55%), 0 0 0 1px rgb(231 190 106 / 10%);
+}
+
+html[data-season=christmas] .academic-home .academic-contact-toast[data-state="failed"] {
+    --contact-accent: var(--xm-ink-2);
+    --contact-icon-bg: rgb(255 255 255 / 8%);
+}
+
+html[data-season=christmas] .asuna-companion__bubble {
+    --asuna-bubble-fill: #f5dfce;
+    --asuna-bubble-line: #b54542;
+    --asuna-bubble-sun: #fff1cf;
+    --asuna-bubble-light: #fffbf2;
+    color: #422b23;
+}
+
+html[data-season=christmas] .asuna-companion__bubble[data-tone="warm"] {
+    --asuna-bubble-fill: #f3d2cc;
+    --asuna-bubble-line: #b63d3a;
+    --asuna-bubble-sun: #ffe8c2;
+    --asuna-bubble-light: #fff6ee;
+    color: #5b221e;
+}
+
+html[data-season=christmas] .asuna-companion__jewel-light,
+html[data-season=christmas] .asuna-companion__bubble[data-tone="warm"] .asuna-companion__jewel-light { stop-color: #fff0bd; }
+html[data-season=christmas] .asuna-companion__jewel-mid,
+html[data-season=christmas] .asuna-companion__bubble[data-tone="warm"] .asuna-companion__jewel-mid { stop-color: #e7be6a; }
+html[data-season=christmas] .asuna-companion__jewel-deep,
+html[data-season=christmas] .asuna-companion__bubble[data-tone="warm"] .asuna-companion__jewel-deep { stop-color: #b83f3a; }
+html[data-season=christmas] .asuna-companion__cloud { filter: drop-shadow(0 6px 16px rgb(0 0 0 / 45%)); }
+html[data-season=christmas] .asuna-companion__figure::after { background: rgb(0 0 0 / 45%); }
+
+html[data-season=christmas] .asuna-companion__minimize,
+html[data-season=christmas] .asuna-companion__restore {
+    border-color: rgb(231 190 106 / 42%);
+    background: linear-gradient(145deg, #18302c, #0e1d1c);
+    color: var(--xm-gold-3);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 42%);
+}
+
+html[data-season=christmas] .asuna-companion__restore span { color: var(--xm-berry-2); }
+html[data-season=christmas] .asuna-companion button:focus-visible { outline-color: var(--xm-gold-2); }
+
+/* Seamless first-paint loader for the academic Christmas theme. */
+html.site-visual-academic[data-season-loader=christmas][data-visual-theme],
+html[data-season-loader=christmas][data-visual-theme]:has(.academic-home) {
+    --site-loader-background: #0b1817;
+    --site-loader-foreground: #b8cec6;
+}
+
+html.site-visual-academic[data-season-loader=christmas] .site-visual-grid-dot:nth-child(-n+4) { --grid-color: #e7be6a !important; }
+html.site-visual-academic[data-season-loader=christmas] .site-visual-grid-dot:nth-child(n+5):nth-child(-n+8) { --grid-color: #d8524a !important; }
+html.site-visual-academic[data-season-loader=christmas] .site-visual-grid-dot:nth-child(n+9):nth-child(-n+12) { --grid-color: #6ec09a !important; }
+html.site-visual-academic[data-season-loader=christmas] .site-visual-grid-dot:nth-child(n+13) { --grid-color: #b8dfee !important; }
+html.site-visual-academic[data-season-loader=christmas] .site-visual-grid-dot::before {
+    box-shadow: inset -1px -1px 2px rgb(0 0 0 / 32%), 0 0 8px rgb(231 190 106 / 34%) !important;
+}
+
+/* ---------- Responsive adjustments ---------- */
+@media (max-width: 1080px) {
+    html[data-season=christmas] .xm-sky { inset: -110px -4vw auto; height: 620px; }
+    html[data-season=christmas] #article-container .xm-moon { top: 58px; right: calc(4vw - 40px); width: 152px; }
+    .xm-mist { top: 0; right: calc(4vw - 315px); width: 560px; height: 266px; }
+    html[data-season=christmas] .xm-ornament { display: none; }
+}
+
+@media (max-width: 600px) {
+    html[data-season=christmas] #article-container .xm-moon { top: 70px; right: calc(4vw - 46px); width: 120px; }
+    .xm-mist { top: 20px; right: calc(4vw - 266px); width: 440px; height: 220px; }
+    html[data-season=christmas] body .academic-home__profile-card--plain::after { width: 102px; height: 100px; top: -10px; right: -8px; }
+    html[data-season=christmas] .xm-ground { height: 174px; }
+    html[data-season=christmas] body:has(.academic-home) #footer { margin-top: 146px; }
+}
+
+@keyframes xm-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes xm-aurora-sway {
+    from { transform: translate3d(-1.5%, 0, 0) scaleY(1); opacity: .78; }
+    to { transform: translate3d(2%, 6px, 0) scaleY(1.08); opacity: 1; }
+}
+@keyframes xm-pom-bob {
+    0%, 100% { transform: translate(0, 0); }
+    45% { transform: translate(1.8px, -1.6px); }
+    70% { transform: translate(-1px, 0.8px); }
+}
+@keyframes xm-chime {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-11deg); }
+    55% { transform: rotate(8deg); }
+    80% { transform: rotate(-3deg); }
+}
+@keyframes xm-reveal {
+    from { clip-path: circle(0 at var(--xm-reveal-x) var(--xm-reveal-y)); }
+    to { clip-path: circle(var(--xm-reveal-r) at var(--xm-reveal-x) var(--xm-reveal-y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-season=christmas] :is(.xm-decor, .xm-decor *, .xm-eyebrow *, .xm-santa-hat__pom) {
+        animation: none !important;
+    }
+    html[data-season=christmas] #article-container .xm-moon,
+    .xm-sky__canvas,
+    .xm-mist,
+    .xm-aurora,
+    .xm-switch,
+    .xm-switch::after { transition: none; }
+}
+
+@media (forced-colors: active) {
+    html[data-season=christmas] .xm-decor,
+    html[data-season=christmas] body .academic-home__profile-card--plain::after { display: none; }
+}
+
+@media print {
+    .xm-decor, .xm-eyebrow { display: none !important; }
+}
