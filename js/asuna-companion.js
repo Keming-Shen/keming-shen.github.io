@@ -117,16 +117,6 @@
     ],
     cake: [['万圣节的糖果时间！给你留了一块南瓜挞。', 'Treat time! I saved you a slice of pumpkin pie.', 'warm']]
   };
-  // Joined to the regular lines while the homepage wears its Christmas theme.
-  var christmasLines = {
-    hello: [['圣诞快乐！外面的雪花落得好安静呀～', 'Merry Christmas! The snow is falling so softly tonight.', 'warm']],
-    welcome: [
-      ['圣诞树上的暖灯都点亮啦，进来暖暖手吧。', 'The tree lights are glowing—come in out of the snow!', 'normal'],
-      ['今晚的冷月格外清亮呢，祝你平安夜温暖顺遂。', 'The Cold Moon is shining brightly tonight. Warmest wishes!', 'normal']
-    ],
-    cake: [['圣诞茶点时间！刚烤好的姜饼和热可可给你留着呢。', 'Holiday treat time! I saved warm cocoa and gingerbread for you.', 'warm']],
-    drink: [['下雪天就该捧一杯温热的可可慢慢喝呀。', 'A snowy evening calls for a warm cup of cocoa.', 'warm']]
-  };
 
   function init() {
     if (dispose) { dispose(); dispose = null; }
@@ -442,11 +432,8 @@
     }
     function speak(action) {
       var pool = lines[action];
-      var activeSeason = document.documentElement.getAttribute('data-season');
-      if (activeSeason === 'halloween' && halloweenLines[action]) {
+      if (document.documentElement.getAttribute('data-season') === 'halloween' && halloweenLines[action]) {
         pool = pool.concat(halloweenLines[action]);
-      } else if (activeSeason === 'christmas' && christmasLines[action]) {
-        pool = pool.concat(christmasLines[action]);
       }
       var choices = pool.filter(function (line) { return line !== currentLine; });
       currentLine = choices[Math.floor(Math.random() * choices.length)];
