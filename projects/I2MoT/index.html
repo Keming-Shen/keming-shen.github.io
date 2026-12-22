@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Think with Motion (I²MoT): A Unified Understanding and Generation Framework for Individual and Interactive Human Motion (ICLR 2027).">
+  <meta name="keywords"
+        content="I2MoT, Think with Motion, Human Motion Generation, Interactive Motion, Motion Understanding, Mixture-of-Transformers, Chain-of-Thought, ICLR 2027">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Think with Motion (I²MoT): Unified Individual &amp; Interactive Human Motion</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="/image/KM.webp" type="image/webp">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://keming-shen.github.io/" title="Keming Shen's Homepage">
+        <span class="icon">
+          <i class="fas fa-home"></i>
+        </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://keming-shen.github.io/projects/FineXtrol/">
+            FineXtrol (AAAI 2026)
+          </a>
+          <a class="navbar-item" href="https://arxiv.org/abs/2504.02478" target="_blank" rel="noopener">
+            MG-MotionLLM (CVPR 2025)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Hero / Title -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            Think with Motion: A Unified Understanding and Generation Framework for Individual and Interactive Human Motion
+          </h1>
+
+          <div class="publication-venue-row">
+            <span class="publication-venue-badge">ICLR 2027</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://keming-shen.github.io/" target="_blank" rel="noopener">Keming Shen</a><sup>1*</sup>,</span>
+            <span class="author-block">
+              Xiaofeng Tan<sup>2*</sup>,</span>
+            <span class="author-block">
+              Bizhu Wu<sup>1,3</sup>,</span>
+            <span class="author-block">
+              Wanjiang Weng<sup>2</sup>,</span>
+            <span class="author-block">
+              Zehai Niu<sup>1</sup>,</span>
+            <span class="author-block">
+              Hongsong Wang<sup>2&dagger;</sup>,</span>
+            <span class="author-block">
+              Linlin Shen<sup>1,3&dagger;</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors" style="margin-top: 0.35rem;">
+            <span class="author-block"><sup>1</sup>Shenzhen University,</span>
+            <span class="author-block"><sup>2</sup>Southeast University,</span>
+            <span class="author-block"><sup>3</sup>University of Nottingham Ningbo China</span>
+          </div>
+
+          <div class="author-notes">
+            <span><sup>*</sup>Equal contribution.</span>&emsp;
+            <span><sup>&dagger;</sup>Corresponding authors.</span>
+          </div>
+
+          <div class="column has-text-centered" style="margin-top: 0.5rem;">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://openreview.net/forum?id=En7eV0AnzL"
+                   target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-open-materials"></i>
+                  </span>
+                  <span>OpenReview</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://openreview.net/pdf?id=En7eV0AnzL"
+                   target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper PDF</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="javascript:void(0)" aria-disabled="true"
+                   class="external-link button is-normal is-rounded is-dark is-coming-soon"
+                   title="arXiv preprint coming soon">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv (Coming Soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/Keming-Shen/I2MoT"
+                   target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code (Coming Soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#dataset"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-database"></i>
+                  </span>
+                  <span>Dataset (Coming Soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#comparisons"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-video"></i>
+                  </span>
+                  <span>Video Results</span>
+                </a>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="figure-card">
+        <img src="./static/images/teaser.webp"
+             alt="Comparison of representative motion modeling paradigms: task-specific generation, unified motion modeling, and I2MoT">
+      </div>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1.25rem; font-size: 1.08rem; line-height: 1.6;">
+        <strong>I<sup>2</sup>MoT</strong> unifies <strong>individual</strong> and <strong>interactive</strong> human motion
+        <strong>understanding</strong> and <strong>generation</strong> within a single model&mdash;combining a
+        Compositional Motion&ndash;Relation Representation (CMR), a task-specific Mixture-of-Transformers with a frozen LLM,
+        and motion-grounded participant-first Chain-of-Thought supervision.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<!-- Featured Video Highlights Carousel -->
+<section class="hero is-small highlights-section">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <h2 class="title is-4 has-text-centered" style="margin-bottom: 0.4rem;">Qualitative Highlights</h2>
+      <p class="has-text-centered" style="color: #475569; font-size: 0.92rem; margin-bottom: 1.25rem;">
+        Generated motions from a single unified <strong>I<sup>2</sup>MoT</strong> model compared against Ground Truth on InterHuman and HumanML3D.
+      </p>
+
+      <div id="results-carousel" class="carousel results-carousel">
+
+        <div class="item">
+          <div class="carousel-card-header">
+            <span class="carousel-tag is-two">Two-Person · InterHuman</span>
+            <span>Ground Truth (Left) vs. Ours (Right)</span>
+          </div>
+          <video id="hl-handshake" autoplay controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/two/fig5h_i2mot.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-prompt">
+            <b>Prompt:</b> the two guys face toward each other and raise arms beside their bodies. one person approaches the other person and greet with a handshake.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="carousel-card-header">
+            <span class="carousel-tag is-two">Two-Person · InterHuman</span>
+            <span>Ground Truth (Left) vs. Ours (Right)</span>
+          </div>
+          <video id="hl-embrace" autoplay controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/two/fig5g_i2mot.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-prompt">
+            <b>Prompt:</b> the two persons bow to each other, then share a warm embrace before letting go.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="carousel-card-header">
+            <span class="carousel-tag is-two">Two-Person · InterHuman</span>
+            <span>Ground Truth (Left) vs. Ours (Right)</span>
+          </div>
+          <video id="hl-twirl" autoplay controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/two/fig8e_i2mot.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-prompt">
+            <b>Prompt:</b> the first one embraces the second one, and then they twirl around together while dancing.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="carousel-card-header">
+            <span class="carousel-tag is-two">Two-Person · InterHuman</span>
+            <span>Ground Truth (Left) vs. Ours (Right)</span>
+          </div>
+          <video id="hl-photo" autoplay controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/two/fig5i_i2mot.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-prompt">
+            <b>Prompt:</b> both they stand face to face, as they get close to each other, the first person strikes a pose and the second kneels down to take her picture.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="carousel-card-header">
+            <span class="carousel-tag is-single">Single-Person · HumanML3D</span>
+            <span>GT Green (Left) vs. I<sup>2</sup>MoT Yellow (Right)</span>
+          </div>
+          <video id="hl-walkjog" autoplay controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/single/fig5a_i2mot.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-prompt">
+            <b>Prompt:</b> a person starts slowly walking forward and then jogs some before coming to a stop.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="carousel-card-header">
+            <span class="carousel-tag is-single">Single-Person · HumanML3D</span>
+            <span>GT Green (Left) vs. I<sup>2</sup>MoT Yellow (Right)</span>
+          </div>
+          <video id="hl-sidekick" autoplay controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/single/fig5c_i2mot.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-prompt">
+            <b>Prompt:</b> a person walks forward and side kicks then puts his hand to his face.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Abstract -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Text-driven human motion modeling bridges high-level semantics with complex physical dynamics.
+            Interactive motion modeling requires compatible representations of participant dynamics and relative geometry,
+            together with descriptions of each participant's role.
+            Meanwhile, emerging motion&ndash;language models unify motion understanding and generation,
+            whose shared motion parameters must balance different objectives.
+          </p>
+          <p>
+            To address these issues, we propose <strong>I<sup>2</sup>MoT</strong>
+            (<em>Individual and Interactive Mixture-of-Transformers</em>), a simple and unified architecture
+            for individual and interactive motion understanding and generation.
+            Specifically, we introduce a <strong>Compositional Motion&ndash;Relation Representation (CMR)</strong>
+            that factorizes interactions into continuous participant motion latents and continuous relative geometry.
+            I<sup>2</sup>MoT further introduces a <strong>task-specific Mixture-of-Transformers</strong> architecture
+            with a <strong>frozen language backbone</strong> to mitigate interference between motion understanding and generation.
+            Motion-grounded, <strong>participant-first Chain-of-Thought</strong> targets supervise interaction understanding
+            and benefit generation through shared motion-interface parameters, while generation remains conditioned solely
+            on the global prompt at inference.
+          </p>
+          <p>
+            Experiments on <strong>HumanML3D</strong> and <strong>InterHuman</strong> demonstrate strong individual and
+            interactive motion generation and understanding within a single unified model.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Methodology -->
+<section class="section" id="method" style="padding-top: 1rem;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Methodology</h2>
+        <div class="figure-card">
+          <img src="./static/images/pipeline.webp"
+               alt="Overview of I2MoT architecture showing CMR and Task-Specific Mixture-of-Transformers">
+        </div>
+        <p class="figure-caption has-text-justified">
+          <strong>Overview of I<sup>2</sup>MoT.</strong> Top: Compositional Motion&ndash;Relation Representation (CMR)
+          encodes participant-local streams via a shared frozen motion VAE alongside an explicit continuous initial relation
+          <em>r = [&Delta;&theta;/2, &Delta;x, &Delta;z]</em>. Bottom: Task-Specific Mixture-of-Transformers routes
+          generation and understanding to dedicated trainable motion experts while keeping the pretrained language backbone
+          (Qwen3.5-0.8B) frozen.
+        </p>
+
+        <div class="columns is-multiline pillar-grid">
+          <div class="column is-4">
+            <div class="pillar-card">
+              <span class="pillar-badge">1 · Representation</span>
+              <h3>Compositional Motion&ndash;Relation (CMR)</h3>
+              <p>
+                Aligns single-person and two-person motions in a shared HumanML3D-compatible 263-D participant-local
+                latent space plus a continuous 3-D initial spatial relation <em>r</em>, jointly denoised via rectified flow
+                without discrete spatial-bin quantization.
+              </p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="pillar-card">
+              <span class="pillar-badge">2 · Architecture</span>
+              <h3>Task-Specific MoT + Frozen LLM</h3>
+              <p>
+                Decouples continuous flow-matching generation (&theta;<sub>G</sub>) from autoregressive semantic understanding
+                (&theta;<sub>U</sub>) into parameter-independent motion experts while freezing the pretrained language model,
+                eliminating cross-task gradient conflict.
+              </p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="pillar-card">
+              <span class="pillar-badge">3 · Supervision</span>
+              <h3>Participant-First Motion CoT</h3>
+              <p>
+                Supervises M2T to reason over Participant A and Participant B before summarizing the joint interaction.
+                Through the shared cross-modal interface (&theta;<sub>I</sub>), this role-disentangled supervision boosts
+                T2M synthesis while T2M inference takes only the global prompt.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Participant-Level Dataset -->
+<section class="section" id="dataset" style="padding-top: 1rem;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Motion-Grounded Participant Dataset</h2>
+        <div class="figure-card">
+          <img src="./static/images/dataset.webp"
+               alt="Three-stage participant-level dataset construction and verification outcomes">
+        </div>
+        <div class="content has-text-justified" style="margin-top: 1rem;">
+          <p>
+            Existing interaction benchmarks such as InterHuman provide holistic captions without participant-level
+            supervision grounded in observed kinematics. We construct verified participant-level annotations in three stages:
+            <strong>(1) Motion decomposition</strong> into canonical participant-local streams and initial relative geometry;
+            <strong>(2) Motion-grounded captioning</strong> from four synchronized SMPL mesh viewpoints (back, left, front, right)
+            via <code>Qwen3-VL-30B-A3B-Instruct</code>; and
+            <strong>(3) Cross-participant review</strong> combining <code>Qwen3-235B-A22B</code> with five human annotators.
+            Across 15,554 participant records, this yields <strong>6,217 verified interaction pairs</strong> with consistent
+            dual-participant descriptions.
+            <em>(Dataset annotations and processing scripts: Coming Soon.)</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Interactive Qualitative Comparisons -->
+<section class="section" id="comparisons" style="padding-top: 1rem;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Qualitative Video Comparisons</h2>
+        <p class="has-text-centered comparison-subtitle">
+          Select any prompt from the main paper (<strong>Fig. 5</strong>) or appendix (<strong>Fig. 7 &amp; Fig. 8</strong>)
+          to inspect synchronized side-by-side comparisons against state-of-the-art baselines.
+        </p>
+
+        <!-- Two-Person Interactive Generation Comparison -->
+        <div class="comparison-block">
+          <div class="comparison-header">
+            <h3 class="title is-4" style="margin: 0;">
+              Two-Person Interactive Generation (InterHuman): I<sup>2</sup>MoT vs. TIMotion
+            </h3>
+            <span id="two-person-badge" class="carousel-tag is-two">Main · Fig. 5h</span>
+          </div>
+          <p class="comparison-subtitle">
+            I<sup>2</sup>MoT preserves coherent interpersonal spacing, physical smoothness, and distinct participant roles
+            via joint motion&ndash;relation flow, avoiding TIMotion's flickering, spatial overlap, and body interpenetration.
+          </p>
+
+          <div id="two-person-selector" class="prompt-selector" role="group" aria-label="Two-person comparison prompts"></div>
+
+          <div class="active-prompt-bar">
+            <div class="active-prompt-text">
+              <span class="prompt-label">Prompt:</span>
+              <span id="two-person-prompt"></span>
+            </div>
+            <div class="sync-controls">
+              <button type="button" id="two-sync-toggle" class="button is-small is-rounded is-dark">
+                <span class="icon is-small"><i class="fas fa-pause"></i></span>
+                <span>Pause Both</span>
+              </button>
+              <button type="button" id="two-sync-restart" class="button is-small is-rounded is-light">
+                <span class="icon is-small"><i class="fas fa-redo"></i></span>
+                <span>Restart Sync</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="columns is-variable is-3">
+            <div class="column is-6">
+              <div class="video-compare-card is-ours">
+                <div class="video-card-label">
+                  <span>I<sup>2</sup>MoT (Ours)</span>
+                  <span class="video-side-hint">Ground Truth (Left) vs. Ours (Right)</span>
+                </div>
+                <video id="two-video-ours" controls muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+            <div class="column is-6">
+              <div class="video-compare-card">
+                <div class="video-card-label">
+                  <span>TIMotion (Baseline)</span>
+                  <span class="video-side-hint">Ground Truth (Left) vs. TIMotion (Right)</span>
+                </div>
+                <video id="two-video-base" controls muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Single-Person Individual Generation Comparison -->
+        <div class="comparison-block">
+          <div class="comparison-header">
+            <h3 class="title is-4" style="margin: 0;">
+              Individual Motion Generation (HumanML3D): I<sup>2</sup>MoT vs. MotionGPT3
+            </h3>
+            <span id="single-person-badge" class="carousel-tag is-single">Main · Fig. 5a</span>
+          </div>
+          <p class="comparison-subtitle">
+            Using the exact same unified model weights, I<sup>2</sup>MoT faithfully executes single-person trajectories
+            and multi-stage transitions (e.g., walk-to-jog stops, circular paths, kneeling to crawl).
+          </p>
+
+          <div id="single-person-selector" class="prompt-selector" role="group" aria-label="Single-person comparison prompts"></div>
+
+          <div class="active-prompt-bar">
+            <div class="active-prompt-text">
+              <span class="prompt-label">Prompt:</span>
+              <span id="single-person-prompt"></span>
+            </div>
+            <div class="sync-controls">
+              <button type="button" id="single-sync-toggle" class="button is-small is-rounded is-dark">
+                <span class="icon is-small"><i class="fas fa-pause"></i></span>
+                <span>Pause Both</span>
+              </button>
+              <button type="button" id="single-sync-restart" class="button is-small is-rounded is-light">
+                <span class="icon is-small"><i class="fas fa-redo"></i></span>
+                <span>Restart Sync</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="legend-strip">
+            <span><span class="legend-dot is-gt"></span><strong>Left Mesh (Green):</strong> Ground Truth</span>
+            <span><span class="legend-dot is-gen"></span><strong>Right Mesh (Yellow):</strong> Generated Motion (I<sup>2</sup>MoT or MotionGPT3)</span>
+          </div>
+
+          <div class="columns is-variable is-3">
+            <div class="column is-6">
+              <div class="video-compare-card is-ours">
+                <div class="video-card-label">
+                  <span>I<sup>2</sup>MoT (Ours)</span>
+                  <span class="video-side-hint">Left: Ground Truth &middot; Right: I<sup>2</sup>MoT</span>
+                </div>
+                <video id="single-video-ours" controls muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+            <div class="column is-6">
+              <div class="video-compare-card">
+                <div class="video-card-label">
+                  <span>MotionGPT3 (Baseline)</span>
+                  <span class="video-side-hint">Left: Ground Truth &middot; Right: MotionGPT3</span>
+                </div>
+                <video id="single-video-base" controls muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Person Interaction Understanding -->
+        <div class="comparison-block">
+          <h3 class="title is-4" style="margin-bottom: 0.75rem;">
+            Two-Person Interaction Understanding (Motion-to-Text)
+          </h3>
+          <p class="comparison-subtitle">
+            I<sup>2</sup>MoT interprets coordinated two-person interactions holistically from observed kinematics and relative
+            geometry, capturing joint semantics that per-person MotionGPT3 reduces to isolated actions.
+          </p>
+          <div class="figure-card" style="box-shadow: none;">
+            <img src="./static/images/understanding.webp"
+                 alt="Qualitative two-person interaction captioning comparison between MotionGPT3 and I2MoT">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Quantitative Results -->
+<section class="section" id="results" style="padding-top: 1rem;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
+        <p class="has-text-centered comparison-subtitle">
+          A <strong>single unified I<sup>2</sup>MoT checkpoint</strong> evaluated across all four benchmarks
+          (individual &amp; interactive T2M and M2T) without task-specific fine-tuning.
+        </p>
+
+        <div class="columns is-multiline is-variable is-3" style="margin-bottom: 1.25rem;">
+          <div class="column is-3-desktop is-6-tablet">
+            <div class="kpi-card">
+              <div class="kpi-task">HumanML3D · T2M</div>
+              <div class="kpi-value">FID 0.107</div>
+              <div class="kpi-sub">R@3 <strong>0.843</strong> &middot; MM-Dist <strong>2.552</strong></div>
+            </div>
+          </div>
+          <div class="column is-3-desktop is-6-tablet">
+            <div class="kpi-card">
+              <div class="kpi-task">InterHuman · T2M</div>
+              <div class="kpi-value">FID 5.091</div>
+              <div class="kpi-sub">R@3 <strong>0.749</strong> &middot; 62% lower jerk gap</div>
+            </div>
+          </div>
+          <div class="column is-3-desktop is-6-tablet">
+            <div class="kpi-card">
+              <div class="kpi-task">HumanML3D · M2T</div>
+              <div class="kpi-value">CIDEr 94.48</div>
+              <div class="kpi-sub">BLEU-4 <strong>23.83</strong> &middot; ROUGE-L <strong>47.74</strong></div>
+            </div>
+          </div>
+          <div class="column is-3-desktop is-6-tablet">
+            <div class="kpi-card">
+              <div class="kpi-task">InterHuman · M2T</div>
+              <div class="kpi-value">CIDEr 29.47</div>
+              <div class="kpi-sub">BLEU-4 <strong>13.62</strong> &middot; Part. CIDEr <strong>32.1</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="title is-5" style="margin-top: 1rem; margin-bottom: 0.4rem;">
+          Motion Generation on HumanML3D &amp; InterHuman
+        </h3>
+        <div class="table-scroll">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>R@1 &uarr;</th>
+                <th>R@2 &uarr;</th>
+                <th>R@3 &uarr;</th>
+                <th>MM-Dist &darr;</th>
+                <th>Diversity &rarr;</th>
+                <th>FID &darr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="7">(a) Individual Motion: HumanML3D</td></tr>
+              <tr><td>Real</td><td>0.511</td><td>0.703</td><td>0.797</td><td>2.974</td><td>9.503</td><td>0.002</td></tr>
+              <tr><td>T2M-GPT</td><td>0.491</td><td>0.680</td><td>0.775</td><td>3.118</td><td>9.761</td><td>0.116</td></tr>
+              <tr><td>MoMask</td><td>0.521</td><td>0.713</td><td>0.807</td><td>2.958</td><td class="second">9.620</td><td class="best">0.045</td></tr>
+              <tr><td>MotionGPT</td><td>0.492</td><td>0.681</td><td>0.778</td><td>3.096</td><td class="best">9.528</td><td>0.232</td></tr>
+              <tr><td>MG-MotionLLM</td><td>0.516</td><td>0.706</td><td>0.802</td><td>2.952</td><td>9.960</td><td>0.303</td></tr>
+              <tr><td>MotionGPT3</td><td class="second">0.553</td><td class="best">0.747</td><td class="second">0.837</td><td class="second">2.725</td><td>9.700</td><td>0.208</td></tr>
+              <tr class="ours-row">
+                <td>I<sup>2</sup>MoT (Unified, Ours)</td>
+                <td class="best">0.561</td><td class="second">0.745</td><td class="best">0.843</td>
+                <td class="best">2.552</td><td class="best">9.528</td><td class="second">0.107</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="7">(b) Interactive Motion: InterHuman</td></tr>
+              <tr><td>Real</td><td>0.452</td><td>0.610</td><td>0.701</td><td>3.755</td><td>7.948</td><td>0.273</td></tr>
+              <tr><td>InterGen</td><td>0.371</td><td>0.515</td><td>0.624</td><td>5.108</td><td>7.387</td><td>5.918</td></tr>
+              <tr><td>in2IN</td><td>0.455</td><td>0.611</td><td>0.687</td><td>3.790</td><td>7.940</td><td>5.177</td></tr>
+              <tr><td>InterMask</td><td>0.449</td><td>0.599</td><td>0.683</td><td>3.790</td><td class="best">7.944</td><td>5.154</td></tr>
+              <tr><td>TIMotion (+RWKV)</td><td class="best">0.501</td><td class="second">0.656</td><td class="second">0.734</td><td class="best">3.769</td><td class="second">7.943</td><td class="best">4.702</td></tr>
+              <tr class="ours-row">
+                <td>I<sup>2</sup>MoT (Unified, Ours)</td>
+                <td class="second">0.498</td><td class="best">0.661</td><td class="best">0.749</td>
+                <td class="second">3.778</td><td>7.967</td><td class="second">5.091</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="title is-5" style="margin-top: 1.75rem; margin-bottom: 0.4rem;">
+          Individual Motion Understanding on HumanML3D
+        </h3>
+        <div class="table-scroll">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>R@3 &uarr;</th>
+                <th>MM-Dist &darr;</th>
+                <th>BLEU-4 &uarr;</th>
+                <th>ROUGE-L &uarr;</th>
+                <th>CIDEr &uarr;</th>
+                <th>BERTScore &uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TM2T</td><td>0.823</td><td>2.935</td><td>7.00</td><td>38.10</td><td>16.80</td><td>32.20</td></tr>
+              <tr><td>MotionGPT</td><td>0.827</td><td>2.821</td><td>12.47</td><td>37.40</td><td>29.20</td><td>32.40</td></tr>
+              <tr><td>MG-MotionLLM</td><td class="best">0.866</td><td class="second">2.581</td><td>8.06</td><td>&ndash;</td><td>&ndash;</td><td class="best">36.70</td></tr>
+              <tr><td>MotionGPT3</td><td class="second">0.864</td><td class="best">2.426</td><td class="second">19.41</td><td class="second">46.17</td><td>28.72</td><td>35.23</td></tr>
+              <tr><td>LLaMo (3B)</td><td>&ndash;</td><td>&ndash;</td><td>12.06</td><td>39.90</td><td class="best">100.80</td><td>34.80</td></tr>
+              <tr class="ours-row">
+                <td>I<sup>2</sup>MoT (Unified, Ours)</td>
+                <td>0.823</td><td>3.010</td><td class="best">23.83</td>
+                <td class="best">47.74</td><td class="second">94.48</td><td class="second">36.21</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.6rem;">
+          <strong>Bold</strong>: best result; <u>underline</u>: second best. See the paper for complete ablations on task-specific experts,
+          motion-grounded CoT supervision, CMR continuous relation flow, and physical joint-jerk smoothness.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Open-Source Release Roadmap -->
+<section class="section" id="release" style="padding-top: 1rem;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Release Status</h2>
+        <div class="release-card">
+          <ul class="release-list">
+            <li>
+              <span class="status-pill is-live">Available</span>
+              <span>Paper on <a href="https://openreview.net/forum?id=En7eV0AnzL" target="_blank" rel="noopener">OpenReview</a> &amp; Project Page with supplementary comparison videos.</span>
+            </li>
+            <li>
+              <span class="status-pill is-soon">Coming Soon</span>
+              <span>Camera-ready arXiv preprint (TBD).</span>
+            </li>
+            <li>
+              <span class="status-pill is-soon">Coming Soon</span>
+              <span>Official training, inference, and evaluation codebase at <a href="https://github.com/Keming-Shen/I2MoT" target="_blank" rel="noopener">github.com/Keming-Shen/I2MoT</a>.</span>
+            </li>
+            <li>
+              <span class="status-pill is-soon">Coming Soon</span>
+              <span>Pretrained checkpoints (shared single-person Motion VAE &amp; unified I<sup>2</sup>MoT weights).</span>
+            </li>
+            <li>
+              <span class="status-pill is-soon">Coming Soon</span>
+              <span>Human-verified participant-level InterHuman annotations (6,217 pairs) and annotation pipeline scripts.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title" style="margin: 0;">BibTeX</h2>
+      <button type="button" id="copy-bibtex-btn" class="button is-small is-rounded is-light">
+        <span class="icon is-small"><i class="far fa-copy"></i></span>
+        <span>Copy BibTeX</span>
+      </button>
+    </div>
+    <div class="bibtex-box">
+      <pre><code id="bibtex-code">@inproceedings{shen2027i2mot,
+  title     = {Think with Motion: A Unified Understanding and Generation Framework for Individual and Interactive Human Motion},
+  author    = {Shen, Keming and Tan, Xiaofeng and Wu, Bizhu and Weng, Wanjiang and Niu, Zehai and Wang, Hongsong and Shen, Linlin},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=En7eV0AnzL}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://openreview.net/forum?id=En7eV0AnzL" target="_blank" rel="noopener" title="OpenReview">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      &nbsp;&nbsp;
+      <a class="icon-link" href="https://github.com/Keming-Shen/I2MoT" target="_blank" rel="noopener" title="GitHub Repository">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            Website template borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

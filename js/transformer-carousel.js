@@ -59,9 +59,25 @@
       dots[current].focus();
     }
 
+    var wheelLockedUntil = 0;
+    function onWheel(event) {
+      if (Math.abs(event.deltaY) < 8 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      var direction = event.deltaY > 0 ? 1 : -1;
+      var next = current + direction;
+      // Release scroll to the page naturally when already at the first or last chapter.
+      if (next < 0 || next >= slides.length) return;
+      event.preventDefault();
+      var now = Date.now();
+      if (now < wheelLockedUntil) return;
+      wheelLockedUntil = now + 280;
+      go(next);
+      stop();
+    }
+
     var listeners = [
       [root, 'click', onClick],
       [root, 'keydown', onKey],
+      [root, 'wheel', onWheel, { passive: false }],
       [root, 'mouseenter', function () { hovered = true; stop(); }],
       [root, 'mouseleave', function () { hovered = false; start(); }],
       [root, 'focusin', function () { focused = true; stop(); }],
@@ -72,14 +88,14 @@
       }],
       [document, 'visibilitychange', start]
     ];
-    listeners.forEach(function (l) { l[0].addEventListener(l[1], l[2]); });
+    listeners.forEach(function (l) { l[0].addEventListener(l[1], l[2], l[3]); });
     root.classList.add('is-ready');
     go(0);
     start();
 
     return function () {
       stop();
-      listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2]); });
+      listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2], l[3]); });
     };
   }
 
